@@ -1,0 +1,26 @@
+{
+  "exactColors": [
+    { "hex": "#FFD700", "name": "金色" }
+  ],
+  "priorityRanges": [
+    {
+      "name": "金色",
+      "hueRange": [38, 55],
+      "minSaturation": 0.55,
+      "minValue": 0.7
+    }
+  ],
+  "hueFamilies": [
+    { "name": "红色", "aliases": ["红", "red"], "hue": 0, "range": [345, 15] },
+    { "name": "橙色", "aliases": ["橙", "orange"], "hue": 30, "range": [15, 45] },
+    { "name": "金色", "aliases": ["金", "金黄", "gold"], "hue": 45, "range": [38, 55] },
+    { "name": "黄色", "aliases": ["黄", "yellow"], "hue": 60, "range": [45, 75] },
+    { "name": "绿色", "aliases": ["绿", "green"], "hue": 120, "range": [75, 165] },
+    { "name": "青色", "aliases": ["青", "cyan", "aqua"], "hue": 180, "range": [165, 195] },
+    { "name": "浅蓝色", "aliases": ["浅蓝", "天蓝", "lightblue"], "hue": 207, "range": [195, 220] },
+    { "name": "蓝色", "aliases": ["蓝", "blue"], "hue": 238, "range": [220, 255] },
+    { "name": "深蓝色", "aliases": ["深蓝", "藏蓝", "navy"], "hue": 265, "range": [255, 280] },
+    { "name": "紫色", "aliases": ["紫", "purple", "violet"], "hue": 298, "range": [280, 315] },
+    { "name": "粉红色", "aliases": ["粉红", "粉色", "pink"], "hue": 330, "range": [315, 345] }
+  ]
+}
