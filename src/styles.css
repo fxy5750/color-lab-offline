@@ -274,6 +274,12 @@ footer p { color: var(--muted); font-size: 11px; }
 .credits-close:hover, .credits-close:focus-visible { background: var(--ink); color: var(--paper); }
 .credits-intent { border-bottom: 1px solid var(--line); margin-bottom: 28px; padding-bottom: 26px; }
 .credits-intent p + p { margin-top: 10px; }
+.credits-feedback { align-items: center; background: rgba(35, 39, 33, 0.05); border-radius: 12px; display: flex; gap: 24px; justify-content: space-between; margin-bottom: 28px; padding: 18px 20px; }
+.credits-feedback h3 { margin-bottom: 5px; }
+.credits-feedback a { align-items: flex-end; color: var(--ink); display: flex; flex-direction: column; flex-shrink: 0; gap: 3px; text-decoration: none; }
+.credits-feedback a span { font-size: 13px; font-weight: 700; }
+.credits-feedback a small { color: var(--muted); font-family: "DM Mono", monospace; font-size: 10px; }
+.credits-feedback a:hover span, .credits-feedback a:focus-visible span { text-decoration: underline; text-underline-offset: 3px; }
 .credits-list { list-style: none; margin: 0; padding: 0; }
 .credits-list li { align-items: baseline; border-top: 1px solid var(--line); display: flex; gap: 18px; justify-content: space-between; padding: 13px 0; }
 .credits-list a { color: var(--ink); font-size: 14px; font-weight: 650; }
@@ -326,6 +332,8 @@ footer p { color: var(--muted); font-size: 11px; }
   footer p { margin: 0; }
   .credits-dialog { padding: 34px 22px 26px; }
   .credits-close { right: 18px; top: 18px; }
+  .credits-feedback { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .credits-feedback a { align-items: flex-start; }
   .credits-list li { align-items: flex-start; flex-direction: column; gap: 5px; }
   .credits-list span { text-align: left; }
 }

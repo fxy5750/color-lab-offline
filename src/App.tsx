@@ -856,6 +856,19 @@ export default function App() {
                 本站是色彩学习与探索工具，不是权威色彩标准；颜色名称采用感知近似匹配，不同资料或显示设备可能产生不同结果。
               </p>
             </div>
+            <div className="credits-feedback">
+              <div>
+                <h3>意见反馈</h3>
+                <p>发现问题或有改进建议，欢迎通过邮件告诉我们。</p>
+              </div>
+              <a
+                aria-label="发送意见反馈邮件至 fxy5750@163.com"
+                href="mailto:fxy5750@163.com?subject=%E8%89%B2%E7%A0%94%E6%89%80%E6%84%8F%E8%A7%81%E5%8F%8D%E9%A6%88"
+              >
+                <span>发送邮件</span>
+                <small>fxy5750@163.com</small>
+              </a>
+            </div>
             <h3>使用的开源项目</h3>
             <ul className="credits-list">
               <li><a href="https://react.dev/" rel="noreferrer" target="_blank">React</a><span>界面与交互 · MIT</span></li>
