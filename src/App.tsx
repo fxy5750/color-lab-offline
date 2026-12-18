@@ -48,6 +48,11 @@ export default function App() {
   const [searchMessage, setSearchMessage] = useState("");
   const [pickerSaturation, setPickerSaturation] = useState(initialHsv.s);
   const [pickerThirdChannel, setPickerThirdChannel] = useState(initialHsv.v);
+  const [dragStart, setDragStart] = useState<{
+    hex: string;
+    searchResult: ColorSearchResult | null;
+    searchMessage: string;
+  } | null>(null);
 
   useEffect(() => {
     if (!showCredits) return;
@@ -59,12 +64,15 @@ export default function App() {
   }, [showCredits]);
 
   const hex = rgbToHex(rgb);
-  const deferredHex = useDeferredValue(hex);
+  const deferredHex = useDeferredValue(dragStart?.hex ?? hex);
   const matches = useMemo(
     () => nearestNames(deferredHex, library),
     [deferredHex, library],
   );
-  const visibleMatches = deferredHex === hex ? matches : [];
+  const matchesPending = deferredHex !== hex;
+  const displayedSearchResult = dragStart ? dragStart.searchResult : searchResult;
+  const displayedSearchMessage = dragStart ? dragStart.searchMessage : searchMessage;
+  const firstCandidateCount = library === "chinese" ? 2 : 1;
   const colorHsv = rgbToHsv(rgb);
   const detail = mode === "hsl" ? rgbToHsl(rgb) : colorHsv;
   const parsedDraft = hexToRgb(hexDraft);
@@ -126,6 +134,8 @@ export default function App() {
     event: React.PointerEvent<HTMLDivElement>,
     updater: (event: React.PointerEvent<HTMLDivElement>) => void,
   ) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    setDragStart({ hex, searchResult, searchMessage });
     setPreviousHex(hex);
     event.currentTarget.setPointerCapture(event.pointerId);
     updater(event);
@@ -336,21 +346,21 @@ export default function App() {
             </div>
           </div>
 
-          {(searchResult || searchMessage) && (
-            <div className={`color-search-feedback ${searchResult ? "success" : "empty"}`} aria-live="polite">
-              {searchResult ? (
+          {(displayedSearchResult || displayedSearchMessage) && (
+            <div className={`color-search-feedback ${displayedSearchResult ? "success" : "empty"}`} aria-live="polite">
+              {displayedSearchResult ? (
                 <>
-                  <span className="search-swatch" style={{ background: searchResult.hex }} />
+                  <span className="search-swatch" style={{ background: displayedSearchResult.hex }} />
                   <div className="search-result-name">
-                    <strong>{searchResult.name}</strong>
-                    <small>{searchResult.source}</small>
+                    <strong>{displayedSearchResult.name}</strong>
+                    <small>{displayedSearchResult.source}</small>
                   </div>
-                  <div><span>色相区间</span><b>{searchResult.range ? `${searchResult.range[0]}°—${searchResult.range[1]}°` : "无色相"}</b></div>
-                  <div><span>定位色值</span><b>{searchResult.hex}{searchResult.hue === null ? "" : ` · H ${formatHue(searchResult.hue)}°`}</b></div>
-                  <div><span>名称匹配</span><b>{searchResult.match}</b></div>
+                  <div><span>色相区间</span><b>{displayedSearchResult.range ? `${displayedSearchResult.range[0]}°—${displayedSearchResult.range[1]}°` : "无色相"}</b></div>
+                  <div><span>定位色值</span><b>{displayedSearchResult.hex}{displayedSearchResult.hue === null ? "" : ` · H ${formatHue(displayedSearchResult.hue)}°`}</b></div>
+                  <div><span>名称匹配</span><b>{displayedSearchResult.match}</b></div>
                 </>
               ) : (
-                <p>{searchMessage}</p>
+                <p>{displayedSearchMessage}</p>
               )}
             </div>
           )}
@@ -363,7 +373,8 @@ export default function App() {
                     aria-label="色相和饱和度色轮"
                     className="color-wheel"
                     onPointerDown={(event) => beginPointer(event, updateWheel)}
-                    onPointerMove={(event) => (event.buttons === 1 || event.currentTarget.hasPointerCapture(event.pointerId)) && updateWheel(event)}
+                    onPointerMove={(event) => event.currentTarget.hasPointerCapture(event.pointerId) && updateWheel(event)}
+                    onLostPointerCapture={() => setDragStart(null)}
                     style={{ "--wheel-shade": 1 - pickerThirdChannel } as React.CSSProperties}
                   >
                     {showGrid && <div className="wheel-guides" aria-hidden="true" />}
@@ -374,7 +385,8 @@ export default function App() {
                     aria-label={mode === "hsl" ? "HSL 饱和度与明度面板" : "HSV 饱和度与亮度面板"}
                     className={`color-square ${mode}`}
                     onPointerDown={(event) => beginPointer(event, updateSquare)}
-                    onPointerMove={(event) => (event.buttons === 1 || event.currentTarget.hasPointerCapture(event.pointerId)) && updateSquare(event)}
+                    onPointerMove={(event) => event.currentTarget.hasPointerCapture(event.pointerId) && updateSquare(event)}
+                    onLostPointerCapture={() => setDragStart(null)}
                     style={{
                       background:
                         mode === "hsl"
@@ -399,7 +411,8 @@ export default function App() {
                   aria-valuetext={mode === "wheel" ? `${Math.round(pickerThirdChannel * 100)}%` : `${formatHue(hue)}°`}
                   className={`color-rail ${mode === "wheel" ? "value-rail" : "hue-rail"}`}
                   onPointerDown={(event) => beginPointer(event, updateRail)}
-                  onPointerMove={(event) => (event.buttons === 1 || event.currentTarget.hasPointerCapture(event.pointerId)) && updateRail(event)}
+                  onPointerMove={(event) => event.currentTarget.hasPointerCapture(event.pointerId) && updateRail(event)}
+                  onLostPointerCapture={() => setDragStart(null)}
                   onKeyDown={keyColorRail}
                   role="slider"
                   style={mode === "wheel" ? { background: `linear-gradient(to bottom, ${rgbToHex(hsvToRgb({ h: hue, s: pickerSaturation, v: 1 }))}, #000)` } : undefined}
@@ -436,31 +449,31 @@ export default function App() {
 
               <div className="name-card">
                 <div className="name-card-topline">
-                  <span>{library === "chinese" ? "日常通用名" : "最接近的国际色名"}</span>
+                  <span>{library === "chinese" ? "日常通用名" : `国际色名 · ${deferredHex}`}</span>
                   <div className="library-switch">
                     <button aria-pressed={library === "chinese"} className={library === "chinese" ? "active" : ""} onClick={() => setLibrary("chinese")} type="button">中文</button>
                     <button aria-pressed={library === "international"} className={library === "international" ? "active" : ""} onClick={() => setLibrary("international")} type="button">国际</button>
                   </div>
                 </div>
-                <h3>{library === "chinese" ? commonColorName(hex) : visibleMatches[0]?.name ?? "正在识别"}</h3>
+                <h3>{library === "chinese" ? commonColorName(hex) : matches[0]?.name ?? "暂无接近色名"}</h3>
                 <div className="match-meta">
                   <span className="match-color" style={{ background: hex }} />
                   <code>{hex}</code>
                   <span>当前颜色</span>
                 </div>
                 <div className="match-candidates">
-                  <span>{library === "chinese" ? "接近的中国传统色" : "匹配色样"}</span>
-                  {visibleMatches.slice(0, library === "chinese" ? 2 : 1).map((match, index) => (
-                    <button className="match-candidate" key={`${match.name}-${match.hex}-${index}`} onClick={() => applyHex(match.hex)} type="button">
+                  <span>{library === "chinese" ? "接近的中国传统色" : "匹配色样"} · {deferredHex}</span>
+                  {matches.slice(0, firstCandidateCount).map((match, index) => (
+                    <button className="match-candidate" disabled={matchesPending} key={`${match.name}-${match.hex}-${index}`} onClick={() => applyHex(match.hex)} type="button">
                       <i className="match-color" style={{ background: match.hex }} />
                       <strong>{match.name}</strong>
                       <code>{match.hex}</code>
                       <small>ΔE00 {formatDeltaE(match.deltaE)}</small>
                     </button>
                   ))}
-                  {!visibleMatches.length && <div>{deferredHex !== hex ? "正在比较色差…" : "暂无足够接近的色名"}</div>}
+                  {!matches.length && <div>暂无足够接近的色名</div>}
                 </div>
-                <p>ΔE00 越小，候选色越接近当前颜色。</p>
+                <p>{matchesPending ? (dragStart ? "松开后更新候选色，ΔE00 对应上方色值。" : "正在更新候选色，ΔE00 对应上方色值。") : "ΔE00 越小，候选色越接近当前颜色。"}</p>
               </div>
 
               <div className="channel-list">
@@ -501,10 +514,10 @@ export default function App() {
                 </code>
               </div>
 
-              {visibleMatches.length > (library === "chinese" ? 2 : 1) && <div className="nearby-names">
+              {matches.length > firstCandidateCount && <div className="nearby-names">
                 <span>其他接近名称</span>
-                {visibleMatches.slice(library === "chinese" ? 2 : 1).map((match, index) => (
-                  <button key={`${match.name}-${match.hex}-${index}`} onClick={() => applyHex(match.hex)} type="button">
+                {matches.slice(firstCandidateCount).map((match, index) => (
+                  <button disabled={matchesPending} key={`${match.name}-${match.hex}-${index}`} onClick={() => applyHex(match.hex)} type="button">
                     <i style={{ background: match.hex }} />
                     <b>{match.name}</b>
                     <code>{match.hex}</code>

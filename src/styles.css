@@ -197,7 +197,7 @@ main { min-height: 100vh; overflow: clip; }
 .match-candidate .match-color { flex: 0 0 13px; height: 13px; }
 .match-candidate code, .match-candidate small { white-space: nowrap; }
 .match-candidate small { color: #59574f; margin-left: auto; }
-.name-card > p { border-top: 1px solid rgba(0,0,0,.1); color: #858278; font-size: 10px; margin: 17px 0 0; padding-top: 12px; }
+.name-card > p { border-top: 1px solid rgba(0,0,0,.1); color: #858278; font-size: 10px; line-height: 1.5; margin: 17px 0 0; min-height: 43px; padding-top: 12px; }
 .channel-list { border-bottom: 1px solid var(--panel-line); border-top: 1px solid var(--panel-line); margin: 26px 0 18px; padding: 18px 0; }
 .channel-list label { align-items: center; display: grid; gap: 10px; grid-template-columns: 18px 1fr 48px; margin: 9px 0; }
 .channel-list label > span { color: #f0eee7; font-family: "DM Mono", monospace; font-size: 12px; }
