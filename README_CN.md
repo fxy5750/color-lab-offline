@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-色研所是一个用于查询颜色名称、观察数字色彩参数与探索配色关系的静态网页工具。用户可以通过选色板、色轮、HEX 输入或颜色名称搜索定位颜色，并查看日常通用名称、中国传统色名及感知相似度。
+色研所是一个用于查询颜色名称、观察数字色彩参数与探索配色关系的静态网页工具。用户可以通过选色板、色轮、HEX 输入或颜色名称搜索定位颜色，并查看日常通用名称、接近的中国传统色和感知色差。
 
 在线地址：[https://fxy5750.github.io/color-lab-offline/](https://fxy5750.github.io/color-lab-offline/)
 
@@ -44,7 +44,7 @@ http://localhost:5173/
 pnpm test
 ```
 
-该命令会执行 TypeScript 类型检查和 Vite 生产构建，生成结果位于 `dist/`。
+该命令会执行颜色准确性回归测试、TypeScript 类型检查和 Vite 生产构建，生成结果位于 `dist/`。
 
 也可以只运行生产构建：
 
@@ -106,7 +106,7 @@ src/data/common-color-names.json
 
 主要字段：
 
-- `exactColors`：精确 HEX 与名称映射，例如 `#FFD700 → 金色`。
+- `exactColors`：精确 HEX 与名称映射，可配置搜索别名，例如 `#FFD700 → 金色`。
 - `priorityRanges`：需要优先识别的色相、最低饱和度和最低明度范围。
 - `hueFamilies`：通用色相名称、搜索别名、参考色相与区间。
 
@@ -124,6 +124,7 @@ src/data/chinese-traditional-colors.json
 
 ```text
 src/App.tsx                              主界面、颜色匹配与交互逻辑
+src/color.ts                             色彩转换、色名查询与配色计算
 src/styles.css                           页面样式与本地字体声明
 src/data/common-color-names.json         日常通用颜色名称配置
 src/data/chinese-traditional-colors.json 中国传统色数据库
@@ -132,6 +133,8 @@ public/fonts/                            本地字体及许可文件
 offline-server.mjs                       离线静态服务器
 dist/                                    生产构建结果
 ```
+
+卡片分开显示当前 HEX 和候选色样，每个候选附有 CIEDE2000 色差（`ΔE00`）。色差越小，候选色越接近当前色。色相区间表示通用色系，精确色值和优先规则可进一步细化日常名称。
 
 ## 引用声明
 

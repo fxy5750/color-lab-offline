@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "offline": "node offline-server.mjs",
     "preview": "vite preview",
-    "test": "tsc -b && vite build"
+    "test": "node --experimental-strip-types --test tests/color-accuracy.test.mjs && tsc -b && vite build"
   },
   "dependencies": {
     "color-name-list": "14.46.0",

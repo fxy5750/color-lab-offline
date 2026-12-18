@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README_CN.md)
 
-Color Lab is a static web tool for finding color names, inspecting digital color values, and exploring color relationships. Pick a color from a panel or wheel, enter a HEX value, or search by name to see an everyday color name, nearby Chinese traditional color names, and perceptual similarity.
+Color Lab is a static web tool for finding color names, inspecting digital color values, and exploring color relationships. Pick a color from a panel or wheel, enter a HEX value, or search by name to see an everyday color name and nearby Chinese traditional colors with their perceptual differences.
 
 Live site: [https://fxy5750.github.io/color-lab-offline/](https://fxy5750.github.io/color-lab-offline/)
 
@@ -44,7 +44,7 @@ http://localhost:5173/
 pnpm test
 ```
 
-This runs the TypeScript type check and the Vite production build. Output is written to `dist/`.
+This runs the color accuracy regression tests, the TypeScript type check, and the Vite production build. Output is written to `dist/`.
 
 To run only the production build:
 
@@ -106,7 +106,7 @@ src/data/common-color-names.json
 
 Key fields:
 
-- `exactColors`: exact HEX-to-name mappings, such as `#FFD700 → 金色`.
+- `exactColors`: exact HEX-to-name mappings and optional search aliases, such as `#FFD700 → 金色`.
 - `priorityRanges`: color families that should be recognized first, with hue, minimum saturation, and minimum value rules.
 - `hueFamilies`: general hue names, search aliases, reference hues, and ranges.
 
@@ -124,6 +124,7 @@ It currently contains 742 Chinese traditional color names. After editing either 
 
 ```text
 src/App.tsx                              UI, color matching, and interaction logic
+src/color.ts                             Color conversions, name lookup, and palette generation
 src/styles.css                           Page styles and local font declarations
 src/data/common-color-names.json         Everyday color-name rules
 src/data/chinese-traditional-colors.json Chinese traditional color database
@@ -132,6 +133,8 @@ public/fonts/                            Local fonts and license files
 offline-server.mjs                       Offline static server
 dist/                                    Production build output
 ```
+
+The card shows the current HEX separately from candidate swatches and their CIEDE2000 distances (`ΔE00`). A smaller distance means a closer match. The hue ranges describe general color families. Exact named values and priority rules can refine the everyday label.
 
 ## Attribution
 

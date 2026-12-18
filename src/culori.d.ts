@@ -1,4 +1,5 @@
 declare module "culori" {
+  export const colorsNamed: Readonly<Record<string, number>>;
   export function converter<T = unknown>(
     mode: string,
   ): (color: unknown) => T | undefined;

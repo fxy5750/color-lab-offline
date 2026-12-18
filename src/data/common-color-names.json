@@ -1,26 +1,35 @@
 {
   "exactColors": [
-    { "hex": "#FFD700", "name": "金色" }
+    { "hex": "#FFD700", "name": "金色", "aliases": ["金", "gold"] },
+    { "hex": "#FFC0CB", "name": "粉红色", "aliases": ["粉红", "粉色", "pink"] },
+    { "hex": "#87CEEB", "name": "天蓝色", "aliases": ["天蓝", "skyblue"] },
+    { "hex": "#000080", "name": "深蓝色", "aliases": ["深蓝", "藏蓝", "navy"] },
+    { "hex": "#000000", "name": "黑色", "aliases": ["黑", "black"] },
+    { "hex": "#FFFFFF", "name": "白色", "aliases": ["白", "white"] },
+    { "hex": "#A0A0A0", "name": "中灰", "aliases": ["灰", "灰色", "gray", "grey"] }
   ],
   "priorityRanges": [
     {
       "name": "金色",
-      "hueRange": [38, 55],
-      "minSaturation": 0.55,
-      "minValue": 0.7
+      "hueRange": [46, 54.5],
+      "minSaturation": 0.7,
+      "minValue": 0.85
     }
   ],
   "hueFamilies": [
     { "name": "红色", "aliases": ["红", "red"], "hue": 0, "range": [345, 15] },
-    { "name": "橙色", "aliases": ["橙", "orange"], "hue": 30, "range": [15, 45] },
-    { "name": "金色", "aliases": ["金", "金黄", "gold"], "hue": 45, "range": [38, 55] },
-    { "name": "黄色", "aliases": ["黄", "yellow"], "hue": 60, "range": [45, 75] },
-    { "name": "绿色", "aliases": ["绿", "green"], "hue": 120, "range": [75, 165] },
-    { "name": "青色", "aliases": ["青", "cyan", "aqua"], "hue": 180, "range": [165, 195] },
-    { "name": "浅蓝色", "aliases": ["浅蓝", "天蓝", "lightblue"], "hue": 207, "range": [195, 220] },
-    { "name": "蓝色", "aliases": ["蓝", "blue"], "hue": 238, "range": [220, 255] },
-    { "name": "深蓝色", "aliases": ["深蓝", "藏蓝", "navy"], "hue": 265, "range": [255, 280] },
-    { "name": "紫色", "aliases": ["紫", "purple", "violet"], "hue": 298, "range": [280, 315] },
-    { "name": "粉红色", "aliases": ["粉红", "粉色", "pink"], "hue": 330, "range": [315, 345] }
+    { "name": "橙色", "aliases": ["橙", "orange"], "hue": 30, "range": [15, 37] },
+    { "name": "黄橙色", "aliases": ["黄橙"], "hue": 41, "range": [37, 49] },
+    { "name": "黄色", "aliases": ["黄", "yellow"], "hue": 60, "range": [49, 66] },
+    { "name": "黄绿色", "aliases": ["黄绿", "yellowgreen", "chartreuse"], "hue": 76, "range": [66, 94] },
+    { "name": "绿色", "aliases": ["绿", "green"], "hue": 120, "range": [94, 149] },
+    { "name": "青绿色", "aliases": ["青绿", "春绿", "springgreen"], "hue": 160, "range": [149, 169] },
+    { "name": "青色", "aliases": ["青", "cyan", "aqua"], "hue": 180, "range": [169, 193] },
+    { "name": "天蓝色", "aliases": ["青蓝色", "浅蓝色", "浅蓝", "lightblue"], "hue": 205, "range": [193, 221] },
+    { "name": "蓝色", "aliases": ["蓝", "blue"], "hue": 240, "range": [221, 253] },
+    { "name": "蓝紫色", "aliases": ["蓝紫", "靛蓝"], "hue": 263, "range": [253, 270] },
+    { "name": "紫色", "aliases": ["紫", "purple", "violet"], "hue": 281, "range": [270, 294] },
+    { "name": "品红", "aliases": ["洋红", "品红色", "magenta", "fuchsia"], "hue": 305, "range": [294, 318] },
+    { "name": "玫瑰红", "aliases": ["紫红"], "hue": 334, "range": [318, 345] }
   ]
 }
